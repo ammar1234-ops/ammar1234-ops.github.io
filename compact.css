@@ -80,3 +80,24 @@ body[data-layout=mobile]:not([data-pro=on]) :is(.mobile-kalshi,.mobile-data:not(
 body[data-layout=mobile]:not([data-pro=on]) .mobile-trade .hub-probability{display:none!important}
 body[data-layout=mobile]:not([data-pro=on]) #timeframes>button:is(:nth-child(2),:nth-child(4),:nth-child(6),:nth-child(7),:nth-child(11),:nth-child(12)){display:none!important}
 body[data-layout=mobile]:not([data-pro=on]) #timeframes{grid-template-columns:repeat(6,1fr)!important}
+/* Transactions, directly under Buy/Sell (Ammar, APR-000508). Always visible, Pro on or off. */
+.transactions{margin:12px;padding:16px;background:var(--navi-surface,#181818);border:1px solid var(--navi-border,#303030);border-radius:22px;display:grid;gap:12px}
+.transactions h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--navi-secondary,#A9A9A9)}
+.transactions h3{margin:4px 0 0;font-size:15px;font-weight:500;color:var(--navi-secondary,#A9A9A9)}
+.transactions .tx-empty{margin:0;font-size:15px;line-height:21px;color:var(--navi-body,#E8E8E8)}
+.tx-cash{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:14px;color:var(--navi-secondary,#A9A9A9)}
+.tx-cash b{display:block;font-size:20px;color:var(--navi-text,#fff)}.tx-cash .paper-badge{margin-left:auto}
+.tx-position{display:grid;gap:10px;padding:12px;background:var(--navi-bg,#0A0A0A);border:1px solid var(--navi-border,#303030);border-radius:16px}
+.tx-position header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}.tx-position header b{font-size:17px;color:var(--navi-text,#fff)}
+.tx-side{font-size:14px;font-weight:600}.tx-pnl{margin-left:auto;font-size:17px}
+.tx-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:13px;color:var(--navi-secondary,#A9A9A9)}
+.tx-facts b{display:block;font-size:15px;color:var(--navi-text,#fff)}
+.tx-buttons{display:flex;flex-wrap:wrap;gap:8px}.tx-buttons button{flex:1 1 auto;min-height:44px;padding:0 14px;font-size:14px}
+.tx-editor{display:grid;gap:10px}.tx-editor label{display:grid;gap:6px;font-size:14px;color:var(--navi-secondary,#A9A9A9)}
+.tx-editor input[type=number]{min-height:44px;padding:0 12px;font-size:16px}
+.tx-editor .fine{margin:0;font-size:13px;line-height:18px;color:var(--navi-secondary,#A9A9A9)}
+.tx-recent{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tx-recent li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px;padding:8px 0;border-top:1px solid var(--navi-divider,#2A2A2A)}
+.tx-recent li span:nth-child(2),.tx-recent time{color:var(--navi-secondary,#A9A9A9);font-size:13px}
+.transactions .up{color:var(--navi-positive,#3ECF8E)}.transactions .down{color:#f16779}
+@media(min-width:851px){.transactions{margin:12px 0}}

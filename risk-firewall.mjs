@@ -17,7 +17,7 @@ export function effectivePolicy(policy = PAPER_POLICY) {
 
 /**
  * order:   {mode:'paper'|'live', product, side:'buy'|'sell', margin, leverage, limitPrice?}
- * context: {quote:{last, observed_at}, cash, dayStartEquity, equity, recentOrders:[{product, side, margin, t}], killSwitch:boolean, now}
+ * context: {quote:{last, observed_at}, cash, dayStartEquity, equity, equityKnown?:boolean, recentOrders:[{product, side, margin, t}], killSwitch:boolean, now}
  * returns  {allowed, checks:[{id, pass, detail}], reason}  (reason = first failed check, in plain words)
  */
 export function evaluateOrder(order, context, policy = PAPER_POLICY) {
@@ -34,7 +34,10 @@ export function evaluateOrder(order, context, policy = PAPER_POLICY) {
   const cash = Number(context.cash);
   add('max_margin', Number.isFinite(cash) && margin <= cash * p.maxMarginPctOfCash, margin <= cash * p.maxMarginPctOfCash ? 'Margin within ' + Math.round(p.maxMarginPctOfCash * 100) + '% of cash.' : 'Margin is above ' + Math.round(p.maxMarginPctOfCash * 100) + '% of your available cash.');
   const start = Number(context.dayStartEquity), eq = Number(context.equity), lossPct = start > 0 && Number.isFinite(eq) ? (start - eq) / start : 0;
-  add('daily_loss_lock', lossPct < p.dailyLossLockPct, lossPct < p.dailyLossLockPct ? 'Today’s loss is within the ' + Math.round(p.dailyLossLockPct * 100) + '% lock.' : 'Today’s loss has reached the ' + Math.round(p.dailyLossLockPct * 100) + '% daily lock. New orders resume tomorrow.');
+  // Fail closed: if the caller says equity can't be measured (an open position has no fresh price), the lock can't be
+  // checked, so the order waits for prices instead of passing as a 0% loss (Duet review of 480c8ab).
+  if (context.equityKnown === false) add('daily_loss_lock', false, 'Today’s loss can’t be checked: a price for one of your open paper trades is missing. Prices are refreshing; try again in a few seconds.');
+  else add('daily_loss_lock', lossPct < p.dailyLossLockPct, lossPct < p.dailyLossLockPct ? 'Today’s loss is within the ' + Math.round(p.dailyLossLockPct * 100) + '% lock.' : 'Today’s loss has reached the ' + Math.round(p.dailyLossLockPct * 100) + '% daily lock. New orders resume tomorrow.');
   const dup = (context.recentOrders || []).find((o) => o.product === order.product && o.side === order.side && Math.abs(Number(o.margin) - margin) < 1e-9 && now - Number(o.t) < p.duplicateWindowMs);
   add('duplicate_lock', !dup, dup ? 'The same order was placed seconds ago. Wait ' + Math.ceil(p.duplicateWindowMs / 1000) + ' s to repeat it.' : 'Not a duplicate.');
   if (order.limitPrice !== undefined) {

@@ -50,8 +50,43 @@ export function positionPnl(position,quote,now=Date.now()){
  let mark;try{mark=fillPrice(quote,position.side==='buy'?'sell':'buy');}catch{return null;}
  return {mark,pnl:(mark-position.entry)*position.qty*(position.side==='buy'?1:-1)};
 }
-export function closePosition(book,id,quote,now=Date.now()){
+export function closePosition(book,id,quote,now=Date.now(),reason='manual'){
  const p=book.positions.find(p=>p.id===id);if(!p)throw Error('This paper position is already closed');
  const mark=positionPnl(p,quote,now);if(!mark)throw Error('A fresh quote is required to close');
- return {...book,cash:book.cash+p.margin+mark.pnl,positions:book.positions.filter(p=>p.id!==id),history:[{...p,...mark,closed_at:new Date(now).toISOString(),close_source:quote.source,close_observed_at:quote.observed_at},...book.history].slice(0,500)};
+ if(!CLOSE_REASONS.includes(reason))throw Error('Unknown close reason');
+ return {...book,cash:book.cash+p.margin+mark.pnl,positions:book.positions.filter(p=>p.id!==id),history:[{...p,...mark,closed_at:new Date(now).toISOString(),close_source:quote.source,close_observed_at:quote.observed_at,close_reason:reason},...book.history].slice(0,500)};
+}
+// Transactions panel (Ammar, 6 Dec 2026, APR-000508): add leverage to an open paper position and set its take profit and
+// stop loss. Browser-local simulation only; no order leaves the device.
+export const CLOSE_REASONS=['manual','take_profit','stop_loss'];
+const level=v=>v===null||v===undefined||v===''?null:Number(v);
+const shown=n=>Number(n.toPrecision(10)).toLocaleString('en-US',{maximumFractionDigits:8});
+// Take profit and stop loss are prices. They must sit on the right side of the current mark: above it for a long's take
+// profit and below for its stop, the other way round for a short. Either may be cleared (null).
+export function setStops(book,id,{tp,sl},quote,now=Date.now()){
+ const p=book.positions.find(p=>p.id===id);if(!p)throw Error('This paper position is already closed');
+ const t=level(tp),s=level(sl);for(const [name,v] of [['Take profit',t],['Stop loss',s]])if(v!==null&&!(Number.isFinite(v)&&v>0))throw Error(name+' must be a price above 0');
+ const m=positionPnl(p,quote,now);if(!m)throw Error('A fresh quote is required to set take profit or stop loss');
+ const long=p.side==='buy';
+ if(t!==null&&(long?t<=m.mark:t>=m.mark))throw Error('Take profit must be '+(long?'above':'below')+' the current price '+shown(m.mark));
+ if(s!==null&&(long?s>=m.mark:s<=m.mark))throw Error('Stop loss must be '+(long?'below':'above')+' the current price '+shown(m.mark));
+ const next={...p,tp:t,sl:s};
+ return {...book,positions:book.positions.map(q=>q.id===id?next:q)};
+}
+// Adding leverage keeps the margin and buys (or sells) the extra exposure at the current price, so the entry becomes the
+// quantity-weighted average. Leverage only goes up here; to lower it, close and reopen.
+export function addLeverage(book,id,leverage,quote,now=Date.now()){
+ const p=book.positions.find(p=>p.id===id);if(!p)throw Error('This paper position is already closed');
+ if(!Number.isInteger(leverage)||leverage<=p.leverage||leverage>100)throw Error('New leverage must be a whole number from '+(p.leverage+1)+'x to 100x');
+ if(!liveQuote(quote,p.product,now))throw Error('A fresh source quote is required');
+ const px=fillPrice(quote,p.side),add=p.margin*(leverage-p.leverage),addQty=add/px,qty=p.qty+addQty;
+ const next={...p,leverage,exposure:p.margin*leverage,qty,entry:(p.entry*p.qty+px*addQty)/qty};
+ return {...book,positions:book.positions.map(q=>q.id===id?next:q)};
+}
+// Which level, if any, the current mark has reached. Checked while the page is open on this device.
+export function stopHit(position,quote,now=Date.now()){
+ const m=positionPnl(position,quote,now);if(!m)return null;const long=position.side==='buy';
+ if(Number.isFinite(position.tp)&&(long?m.mark>=position.tp:m.mark<=position.tp))return 'take_profit';
+ if(Number.isFinite(position.sl)&&(long?m.mark<=position.sl:m.mark>=position.sl))return 'stop_loss';
+ return null;
 }

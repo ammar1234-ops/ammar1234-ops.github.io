@@ -2,8 +2,8 @@
 // at all, and are never served from this cache. Only same-origin app files are cached, so the app shell still opens
 // offline and says plainly that it is offline. A redirected answer is never stored, so a retired address (the old
 // monitor page now redirects to Home) can't be kept or replayed from this cache; each new build drops older caches.
-const CACHE = 'navauric-shell-feeae9939530';
-const SHELL = ['/', '/index.html', '/terminal.html', '/trade-mobile.html', '/markets.html', '/wallet.html', '/profile.html', '/proof.html', '/developers.html', '/terminal-base.css', '/world.css', '/compact.css', '/apple.css', '/pwa.js', '/navauric-mark.png', '/icon-192.png', '/offline.html'];
+const CACHE = 'navauric-shell-347f98e3a23a';
+const SHELL = ['/', '/index.html', '/terminal.html', '/trade-mobile.html', '/markets.html', '/wallet.html', '/profile.html', '/proof.html', '/developers.html', '/terminal-base.css', '/world.css', '/compact.css', '/apple.css', '/navi-look.css', '/pwa.js', '/navauric-mark.png', '/icon-192.png', '/offline.html'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

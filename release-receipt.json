@@ -1,8 +1,8 @@
 {
   "product": "NAVAURIC",
-  "commit": "a44efc6775b5f9b84a07ed2cf2ed26a8f7c274f2",
+  "commit": "9f5327a76e333cd4e6eaa4bd885e38fcab8b1763",
   "dirty": false,
-  "built_at": "2026-12-06T08:56:17.949Z",
+  "built_at": "2026-12-06T22:39:01.504Z",
   "tests": {
     "started_at": "2026-12-04T08:05:57.393Z",
     "finished_at": "2026-12-04T08:06:19.320Z",
@@ -100,18 +100,18 @@
     },
     {
       "file": "hub-core.mjs",
-      "bytes": 5164,
-      "sha256": "00a5839a7ecac7b060221c5eece2b36338fd0133fe91a0df0cacce3cab25d878"
+      "bytes": 8121,
+      "sha256": "30707b28ae31af0cb10a53367880cf8e94f73605590e009c835981206434b504"
     },
     {
       "file": "hub-store.mjs",
-      "bytes": 7821,
-      "sha256": "e80228dedcace3cf977bb2434d9a2ad1a25979b609806713b0f1361b00481540"
+      "bytes": 10261,
+      "sha256": "4635986ef2997d8697ee9c9b069da0f3f98eaacf8323e1b2ca7c7d4b0b2d5e88"
     },
     {
       "file": "hub-paper-ui.mjs",
-      "bytes": 10603,
-      "sha256": "eb2975adee536df550a93756778dfe4dae6c7f3f92e7ad220449d376301f3b10"
+      "bytes": 11204,
+      "sha256": "17f511af04d48f7388c78a0e29f479f8be61133660266735bdd74680ba5ddbde"
     },
     {
       "file": "hub-workspace.mjs",
@@ -160,8 +160,8 @@
     },
     {
       "file": "workspace-shell.mjs",
-      "bytes": 12144,
-      "sha256": "bd55ceeeef7a75ea755b4f42f0d1075948b05417cff8d4f5a253133ce87d300f"
+      "bytes": 12344,
+      "sha256": "93158c3af7eb63a188add96ae93fe5835f18f6cfec887917f0c252f5c32f97a9"
     },
     {
       "file": "workspace-state.mjs",
@@ -174,9 +174,14 @@
       "sha256": "9b639254db094e3cc48b49524afcda4d0bf4569cb59a6d9bbbfa359e7cec4ade"
     },
     {
+      "file": "transactions-ui.mjs",
+      "bytes": 8637,
+      "sha256": "39d5bc2155afde373ad41c0ba64b29c8e2edb7d013dbf364a975fb822385eb22"
+    },
+    {
       "file": "compact.css",
-      "bytes": 22537,
-      "sha256": "6ef49a9053426a6058d7291ee7c6c9afd5fc0e07c8e79e8b067ea0546962d087"
+      "bytes": 24825,
+      "sha256": "269fd07b7203d31b94b3ca85301590e4cc90aa7b23e331748b04d61f224f8d38"
     },
     {
       "file": "wallet.html",
@@ -319,14 +324,19 @@
       "sha256": "ef6a3353ddaa17fbae08bc25336e92ff88d1447f4ec9a410eef8949c148b8abd"
     },
     {
+      "file": "navi-look.css",
+      "bytes": 9244,
+      "sha256": "ab3c32c71d14f0aca7279078bdb97951c888ad6bf703fdbb0ac88018e5be4873"
+    },
+    {
       "file": "planned.mjs",
       "bytes": 5104,
       "sha256": "e5304ad895da172cf13a34477078eb9687a85c189d64032d337a74d31d4785ff"
     },
     {
       "file": "risk-firewall.mjs",
-      "bytes": 5556,
-      "sha256": "07e9710e21db3a3d32246d8126e148d3052ff794fa121ea73743ca4d59f57865"
+      "bytes": 6015,
+      "sha256": "80d6ad620603af0a24d35a5d0295f5b8295b277cd4218e3e05129ede270ac17c"
     },
     {
       "file": "portfolio-xray.mjs",
@@ -345,8 +355,8 @@
     },
     {
       "file": "extension-privacy.html",
-      "bytes": 4011,
-      "sha256": "d5504b1554cea721cf8dec10ca0680e0e9c60084bc49d8b05c4174ed2f781da4"
+      "bytes": 4070,
+      "sha256": "eb320152fe30c8a7e6ab5385257434e085b5f386c71fbc32b1280458c3771224"
     },
     {
       "file": "manifest.webmanifest",
@@ -360,23 +370,23 @@
     },
     {
       "file": "offline.html",
-      "bytes": 755,
-      "sha256": "7cad59f8e9a8401d97fbd91c7b42591fc9f187bfa47d21e675c7780b5b4d8e47"
+      "bytes": 814,
+      "sha256": "da3d64fd3cf4e667cb91995a24ced720c148e9f152a1a154f6d0eba2f7ef0622"
     },
     {
       "file": "404.html",
-      "bytes": 1556,
-      "sha256": "bb4e64a6392a49de6278c96fa72296488a0ab4192d99266afbdc18388622eb7d"
+      "bytes": 1616,
+      "sha256": "7e43c783644a2227fb4a3c74dd6146530381bd84f4fac4694e20a4d8ed2f8769"
     },
     {
       "file": "proof.html",
-      "bytes": 15161,
-      "sha256": "1e618ec0686575b950f9e485267af8dc15c08c3fec6b5cfe2ea87476f3cee120"
+      "bytes": 15220,
+      "sha256": "edc3970b8143e89be5e98cb312a8145fb151afc32f426b9707aa93a009f4ff98"
     },
     {
       "file": "developers.html",
-      "bytes": 10532,
-      "sha256": "20717e1bf36ea29bbfaa82f641e3a5b215b7bd3b86343edb261d3edc3815ac37"
+      "bytes": 10591,
+      "sha256": "013df51465221898fb16bc3c51412f6ac86d55be16f6ee069be0fd2863b844e8"
     },
     {
       "file": "icon-192.png",
@@ -409,6 +419,56 @@
       "sha256": "7bde8d408862b0692768d71f082e4ef0e4c4a6d7914b3d49eeaaac428e0b1716"
     },
     {
+      "file": "fonts/Inter-Regular.ttf",
+      "bytes": 141804,
+      "sha256": "ea7b50640cafb50f86c016a9a7c72e4d1c30ee0577d0affea2c72beac2adc0f3"
+    },
+    {
+      "file": "fonts/Inter-Medium.ttf",
+      "bytes": 149196,
+      "sha256": "09a416d09c2b996618ce60f2e3c9f3a729768dec36844d1227c54ee06b87be74"
+    },
+    {
+      "file": "fonts/Inter-SemiBold.ttf",
+      "bytes": 149564,
+      "sha256": "9b3efb967d537abec1ac6dc74c7aaaf703ccf22d3e833149ef7a7803692ae91c"
+    },
+    {
+      "file": "fonts/Inter-Bold.ttf",
+      "bytes": 149612,
+      "sha256": "e83f9f4d05a8c0eb75afc413ff4078660a75b2300a90630d295d0b3ff2ddc62c"
+    },
+    {
+      "file": "fonts/Inter-ExtraBold.ttf",
+      "bytes": 144440,
+      "sha256": "6206e27ae71dc6b5ac94404d7b5f546d6092aa9d935e3146fec855e57965afb2"
+    },
+    {
+      "file": "fonts/RobotoMono-Regular.ttf",
+      "bytes": 109212,
+      "sha256": "c59ecb6c18e38d4194249b6e1c555eb55c8e809258cf6d9b624d19d9268253bf"
+    },
+    {
+      "file": "fonts/RobotoMono-Medium.ttf",
+      "bytes": 109292,
+      "sha256": "8e3fc643b30cff29c10e5f57534d2ffcf791f1319dff30c3e37c2b6b5e3d679f"
+    },
+    {
+      "file": "fonts/RobotoMono-Bold.ttf",
+      "bytes": 109500,
+      "sha256": "d580ebfd08b9b1bb637021ac9a34d30abdf3a1a731865886ec01e0c5859f29c8"
+    },
+    {
+      "file": "fonts/Inter-OFL.txt",
+      "bytes": 4380,
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    },
+    {
+      "file": "fonts/LICENSE-RobotoMono.txt",
+      "bytes": 11645,
+      "sha256": "820349639dca35309a392de6fc43330362efdaeb733e6d248b8674fd0473a24b"
+    },
+    {
       "file": "vendor/lightweight-charts.mjs",
       "bytes": 182216,
       "sha256": "680b84e43263c5f6a2f48757f20d9410070d13f74033de0feb32cacd3b37bd36"
@@ -420,8 +480,8 @@
     },
     {
       "file": "sw.js",
-      "bytes": 1699,
-      "sha256": "cf0f6419c1a3be814a381ea67626e97c7b208724d23361ff9d4f4ea349d3f85f"
+      "bytes": 1717,
+      "sha256": "33fb653234e6632c30c1614de33e1d02d09c1811ebb7ed3caad23d4f4c667220"
     }
   ],
   "retired": [
