@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NAVAURIC · Extension privacy</title><meta name="description" content="What the NAVAURIC browser extension sends, stores and never touches."><link rel="icon" href="navauric-mark.png"><meta name="theme-color" content="#000000">
+<style>
+:root{--bg:#000;--line:#1c212b;--text:#f4f6fa;--muted:#8d96a8;--blue:#68A7FF}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif}
+a{color:var(--blue)}main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.top img{width:26px}.top a{color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.08em}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:0 0 8px}h2{font-size:19px;margin:32px 0 8px}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
+</style><link rel="stylesheet" href="apple.css" data-apple></head>
+<body>
+<header class="top"><img src="navauric-mark.png" alt=""><a href="/">NAVAURIC</a></header>
+<main>
+<h1>Browser extension privacy</h1>
+<p class="muted">NAVAURIC · Personal AI QUANT extension. Effective 4 December 2026.</p>
+<p>The extension shows public market prices and answers market questions with cited, timestamped evidence. It is paper analysis only. It never places orders, connects to a brokerage or wallet, or asks for a password, seed phrase or API key.</p>
+
+<h2>What it sends, and where</h2>
+<table><thead><tr><th>Data</th><th>Sent to</th><th>Why</th></tr></thead><tbody>
+<tr><td>The market you pick (ETH, BTC or SOL)</td><td>Coinbase Exchange public market data (<code>api.exchange.coinbase.com</code>)</td><td>To show the public price, bid and ask in the popup</td></tr>
+<tr><td>The market you pick and the question you type</td><td>NAVAURIC’s intelligence service (<code>navauric-intelligence-production.up.railway.app</code>)</td><td>To answer the question from public market evidence</td></tr>
+</tbody></table>
+<p>Requests carry no cookies or account identifiers. NAVAURIC’s service keeps a run receipt of each answer so results can be checked. The receipt holds the market, the kind of reading, the evidence used and the answer. It doesn’t hold the text of your question or anything that identifies you.</p>
+
+<h2>What it stores on your device</h2>
+<p>Your last 12 side-panel questions and answers, in Chrome’s extension storage on this device only, so the conversation is still there when you reopen the panel. “New conversation” deletes them. Removing the extension deletes them too.</p>
+
+<h2>What it never does</h2>
+<ul>
+<li>It does not read, collect or change the pages you visit. It has no access to web page content.</li>
+<li>It does not read your browsing history, tabs, bookmarks, passwords or form data.</li>
+<li>It does not use analytics, advertising or tracking, and it doesn’t sell or share data.</li>
+<li>It does not trade, hold funds, or connect to any brokerage, exchange account or wallet.</li>
+</ul>
+
+<h2>Permissions it asks for</h2>
+<table><tbody>
+<tr><th>sidePanel</th><td>To open the assistant beside the page you’re on.</td></tr>
+<tr><th>storage</th><td>To keep your last 12 questions and answers on this device.</td></tr>
+<tr><th>Two host permissions</th><td>Coinbase public market data and NAVAURIC’s intelligence service. Nothing else.</td></tr>
+</tbody></table>
+
+<h2>Not advice</h2>
+<p>Answers describe recorded market observations. They are not forecasts or investment advice.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: use the support contact on the extension’s Chrome Web Store listing.</p>
+</main></body></html>

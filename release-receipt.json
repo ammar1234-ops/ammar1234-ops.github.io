@@ -1,0 +1,409 @@
+{
+  "product": "NAVAURIC",
+  "commit": "ef9cf187a14524d88cd0cf4f2d96d6c7bc27bcb4",
+  "dirty": false,
+  "built_at": "2026-12-06T08:25:09.343Z",
+  "tests": null,
+  "files": [
+    {
+      "file": "index.html",
+      "bytes": 5776,
+      "sha256": "664561064b3dfbf7d5b39fbfe7a742c3412fbaf6d9f6766d584f5620db19f7a3"
+    },
+    {
+      "file": "navauric-mark.png",
+      "bytes": 55095,
+      "sha256": "7711d107b769262036b8f3e2ee3c9f56aaa45990e68ad639223c3f70bdb618c0"
+    },
+    {
+      "file": "vercel.json",
+      "bytes": 1050,
+      "sha256": "2aff093273004f4344acfe2652644e94d0574688eab6921eb3097857d7479e14"
+    },
+    {
+      "file": "terminal.html",
+      "bytes": 9050,
+      "sha256": "50dcada39d0dc6d8267dd621c301bd6fb191034c5c6f0e40f4417bffd9490ac8"
+    },
+    {
+      "file": "trade-mobile.html",
+      "bytes": 8287,
+      "sha256": "05df41d203a2ae3962edece4b27670d744b753e640ba302ee5ee622feb848e17"
+    },
+    {
+      "file": "trade.html",
+      "bytes": 925,
+      "sha256": "eb67dce4413eeb7f2ad305e9c6cd7fc86367daa2e2d633ca35432e0c9ad7326a"
+    },
+    {
+      "file": "terminal-core.mjs",
+      "bytes": 3276,
+      "sha256": "38b3cbae060a17520c225998de79597cbd53f4da67343d79d3c73a19b9fdaafa"
+    },
+    {
+      "file": "terminal-runtime.mjs",
+      "bytes": 27578,
+      "sha256": "ae2f421d5b155443231bd219ec0eacc6228513a298daf5a0f3fa63b9224b3f4e"
+    },
+    {
+      "file": "terminal-chart.mjs",
+      "bytes": 7776,
+      "sha256": "5c11f41f397025a07081528a35cd0756160153d6e6b0a949eba2efea45017f73"
+    },
+    {
+      "file": "terminal-base.css",
+      "bytes": 9423,
+      "sha256": "000b5f195d196e55d1e7bd10644802551e9657c5e235efa26ce366544992f11e"
+    },
+    {
+      "file": "terminal-desktop.css",
+      "bytes": 3281,
+      "sha256": "acfe8bde895be638eed7645b1b10ea81eb574780a34f089958fa4533f6dd0c6a"
+    },
+    {
+      "file": "terminal-mobile.css",
+      "bytes": 4788,
+      "sha256": "db1ad549f1f84f57ac784188a47ff279d9851108cfa66e887a5b83433de6929c"
+    },
+    {
+      "file": "TradingView-NOTICE.txt",
+      "bytes": 103,
+      "sha256": "118049af93c142225eed83c34aa3a1e299fab5f9d495fd99e523505059adffef"
+    },
+    {
+      "file": "world.css",
+      "bytes": 9637,
+      "sha256": "55a5a078e50946eb6761a10525e1c3525063356accde25b732d0ac1665008d05"
+    },
+    {
+      "file": "world-runtime.mjs",
+      "bytes": 15838,
+      "sha256": "9e070c6ed451b7cf03f1e2a223a648270a794f31c6361c10532a741344087e92"
+    },
+    {
+      "file": "world-globe.mjs",
+      "bytes": 73507,
+      "sha256": "4b4d3aed5daa6a2ebad08ec56505b88bcf696b0ef3048cdf33294e8fbe9ba547"
+    },
+    {
+      "file": "hub-core.mjs",
+      "bytes": 5221,
+      "sha256": "94546ab89e261311d8f243638d0be9a15a8e79f31a3c55ffbc70d7ab1e706797"
+    },
+    {
+      "file": "hub-store.mjs",
+      "bytes": 7845,
+      "sha256": "33b8f4940f8eef21a818401e13defb4fbb5a6b313d46fc50c52d78db655582da"
+    },
+    {
+      "file": "hub-paper-ui.mjs",
+      "bytes": 10638,
+      "sha256": "0eaa9fa0522b44d216747557c220e93a48af4843597050f180220998dd5cd3bf"
+    },
+    {
+      "file": "hub-workspace.mjs",
+      "bytes": 15352,
+      "sha256": "3612e8addfd6dbfc23d22f0ed90c70a5d2599b4ba3214e950bab8c9ea710423a"
+    },
+    {
+      "file": "hub-workspace.css",
+      "bytes": 6419,
+      "sha256": "f8bb52bc8d66b837533f4f695f08f90f7f4d6cd05f16c6243047e548e426e334"
+    },
+    {
+      "file": "basic-mode.mjs",
+      "bytes": 5559,
+      "sha256": "a61dd450c5d5c07b296a747e229c55b8960b5d6b631f080430c3ff825b39e00d"
+    },
+    {
+      "file": "markets.html",
+      "bytes": 3452,
+      "sha256": "49f71d75833d2b31ea7c4d2e0a985039112b940b76c6df1944305f5c1a8a7824"
+    },
+    {
+      "file": "catalog-runtime.mjs",
+      "bytes": 2893,
+      "sha256": "391651c16d051baf7120a4cde676a11ec22eca0e48681f40dcc775afbdb1ce67"
+    },
+    {
+      "file": "catalog.css",
+      "bytes": 2687,
+      "sha256": "95fdb0188613100593dba5679ca50b1305a6318c4b1cd6c84f432095eea7df14"
+    },
+    {
+      "file": "profile.html",
+      "bytes": 4252,
+      "sha256": "dd94a30b6c670ecd4eaa57af08c135ebda4d3283a45127058d85f4e8cdb95c65"
+    },
+    {
+      "file": "customize.html",
+      "bytes": 292,
+      "sha256": "486cdbcf9b0d7d3a691984b6421e045b49c70a7eded1c26338b1f194fe43dd8b"
+    },
+    {
+      "file": "settings-runtime.mjs",
+      "bytes": 6048,
+      "sha256": "3559075145812d1888c868bfa2442bfe248aed2c65a9053749b5efec012dcdb1"
+    },
+    {
+      "file": "settings.css",
+      "bytes": 3158,
+      "sha256": "293cf1399817cac292ca1ea3c683a57e2207ad41b1fc3e8a44ec1e117b11262b"
+    },
+    {
+      "file": "workspace-shell.mjs",
+      "bytes": 11149,
+      "sha256": "8dd805d492e88528b0ccb2699453cb8670ec8448a283b60ba98358021c6997da"
+    },
+    {
+      "file": "workspace-state.mjs",
+      "bytes": 2997,
+      "sha256": "70eca0eba48a259de8df0a1dee8c389bf2b4da906ea168c38eeb69d0d30f1db6"
+    },
+    {
+      "file": "balance-ui.mjs",
+      "bytes": 1596,
+      "sha256": "09116950aee2cc5c441b4a6517ac4bc48dc5f1dc001ba88cdd5a635ea79d45fc"
+    },
+    {
+      "file": "compact.css",
+      "bytes": 19898,
+      "sha256": "a26682c756c52910f8a9c7711164b20db6cc3ddcc1dbd8606f53618aed0306a5"
+    },
+    {
+      "file": "wallet.html",
+      "bytes": 2263,
+      "sha256": "6f71f0162649706482a07c345e356d12949785e7a63f019b4e0808d5850eba65"
+    },
+    {
+      "file": "wallet-runtime.mjs",
+      "bytes": 3115,
+      "sha256": "ec95d71b296ef63484f65952bb5da796ab1be7d0036059005c69d1a83fbd3730"
+    },
+    {
+      "file": "research.html",
+      "bytes": 4011,
+      "sha256": "e450f04632e53ebae70f642db7dcb677373f8d28e63a34acf888c53355ed5414"
+    },
+    {
+      "file": "trade-route.js",
+      "bytes": 372,
+      "sha256": "6bf138b20adcccec81c437dce8e8e8f29e4eb4b2366d8f9376851544f63228ff"
+    },
+    {
+      "file": "intelligence-live.mjs",
+      "bytes": 10956,
+      "sha256": "5d47a453c487d951b219ccad87fea3992f67d75392a458cca4f0b2adda854149"
+    },
+    {
+      "file": "intelligence-live.css",
+      "bytes": 2939,
+      "sha256": "61eecb516342d8a7204a01130a105e46df492eee7dedf00ec26590f48a5b8e5e"
+    },
+    {
+      "file": "live.html",
+      "bytes": 3540,
+      "sha256": "97e5453090afdc62cce42740282b4bcd9899898c62b5a9a253af5e645117b3d5"
+    },
+    {
+      "file": "intelligence-config.mjs",
+      "bytes": 405,
+      "sha256": "80fd00a1e12c12cbdcfb245edd103c54b4a5e99996b528702e273744405471ea"
+    },
+    {
+      "file": "coded-quant-ui.mjs",
+      "bytes": 12031,
+      "sha256": "c618290f4042d2ca1d7b7c03f8c2fe95d169808b37a86137aa3c8290e5fcd963"
+    },
+    {
+      "file": "coded-quant.css",
+      "bytes": 3437,
+      "sha256": "b3410ce27db50840b88c5d03414f432174afbad6f61140863974bdb906675cae"
+    },
+    {
+      "file": "indicators-core.mjs",
+      "bytes": 1914,
+      "sha256": "79afcb2ccb12434c9fda65ff7dbd0edd00723b4efee32b015081d1bace9a1633"
+    },
+    {
+      "file": "coded-readings.mjs",
+      "bytes": 4415,
+      "sha256": "858349bd966e19cbe48c793179e9aeccfdb9c84ae269bef225c27660e9e35c12"
+    },
+    {
+      "file": "contract-venue.mjs",
+      "bytes": 9620,
+      "sha256": "f5bea4db56804ad367ea8ad8d16d6bb38ffe18805f77fa8b9a9590b8e1a392bb"
+    },
+    {
+      "file": "contract-venue.css",
+      "bytes": 1153,
+      "sha256": "896983f10a48dc18b144f9b3e0ae86117429ba06e834cd2e5311ecc102b4b966"
+    },
+    {
+      "file": "scalp-tools.mjs",
+      "bytes": 13150,
+      "sha256": "6b4069571e2b00ce58d32360ce78dd36029f03c9061e4b7e0f4a1a86ab5b04e1"
+    },
+    {
+      "file": "scalp-tools.css",
+      "bytes": 1110,
+      "sha256": "240983f07d5e39e1ee91627ce7154895f682f763459faf7b9fb199e29085c500"
+    },
+    {
+      "file": "quant-intelligence-ui.mjs",
+      "bytes": 17599,
+      "sha256": "12c0f24250e40442be560f77b200e5817b36d206899ed11e6628b2b0eb9b7630"
+    },
+    {
+      "file": "quant-intelligence-ui.css",
+      "bytes": 2365,
+      "sha256": "805dd87e9d2f20001892eae9098c3c55e08604fd51bdadc8f3caa4e663ef3c6a"
+    },
+    {
+      "file": "chart-indicators.mjs",
+      "bytes": 8202,
+      "sha256": "335d74ccf8548941f113e3ce6d3144533f085195118c2f3ed4d7ff95f9edd7fd"
+    },
+    {
+      "file": "live-readings.mjs",
+      "bytes": 2804,
+      "sha256": "d0062c9a22421349c2b7f87180f8efbb9396ceadb26eb9f5042cc1a661bb9cc9"
+    },
+    {
+      "file": "quant-commands.mjs",
+      "bytes": 8564,
+      "sha256": "f19f64dead33442546334be89bd15afeb07271a7b955a4ec420a985d7be87f72"
+    },
+    {
+      "file": "quant-dock.mjs",
+      "bytes": 7562,
+      "sha256": "4409ffb7d6c01fc4596f5a6948afa87b8096647d3f7666bbaa4da59367483f96"
+    },
+    {
+      "file": "quant-dock.css",
+      "bytes": 9808,
+      "sha256": "cfe742d77f978526f054872719b3a6ea5dbd28ac290a4844779f6a6d46ffe5f7"
+    },
+    {
+      "file": "qis-portfolio-ui.mjs",
+      "bytes": 5421,
+      "sha256": "ecd2a71282cd57fb2698ba157311021ce1ad3d7aaddac0d0b83b18d5201c3bd5"
+    },
+    {
+      "file": "quant-chat.mjs",
+      "bytes": 8309,
+      "sha256": "d7071755c12c7c21aed80c22e3078158ca5be1945f9110b543eb13fcebd9ad6b"
+    },
+    {
+      "file": "live-market.mjs",
+      "bytes": 6153,
+      "sha256": "9d4351c3a2720d3114c29dc4e863b7069e41c9067688c0dcef46fe982e9dc8cc"
+    },
+    {
+      "file": "catalog-rank.mjs",
+      "bytes": 702,
+      "sha256": "60da998a9449e7fd3ab9c1394f985e23d826696b696119be73c162ebecce8568"
+    },
+    {
+      "file": "apple.css",
+      "bytes": 8635,
+      "sha256": "6fc6402aba99b3a5e41df5b03aebdbe5ca11633c6977504d15493325ee113ba6"
+    },
+    {
+      "file": "planned.mjs",
+      "bytes": 1982,
+      "sha256": "351ac080fcff30df571d493bb04ffb5ed790854868badcfeaffa89a89bee2375"
+    },
+    {
+      "file": "risk-firewall.mjs",
+      "bytes": 5526,
+      "sha256": "a73488a2f0ac1f3fbf13f5ba01e078653c7ec685b95b98ca9e5ca268b6017217"
+    },
+    {
+      "file": "portfolio-xray.mjs",
+      "bytes": 8669,
+      "sha256": "2488eafcd2c3ffeb24406f6072ef6c6b8c6eb44a8ca5ccfce45d117a86b9856a"
+    },
+    {
+      "file": "extension-privacy.html",
+      "bytes": 4058,
+      "sha256": "83397eda51fa39c9c96e8b66a404c1dcf0864aac9d447d46d9f3cf54f35d49a7"
+    },
+    {
+      "file": "manifest.webmanifest",
+      "bytes": 1139,
+      "sha256": "019535e59e0edbc6c61ccf1763efdcff0d02bedd2911e74d20e9adb3ba198088"
+    },
+    {
+      "file": "pwa.js",
+      "bytes": 1107,
+      "sha256": "46a4d1b2d6fefc06480d5a174e474d3f326b50ceca5f7a97752f37fc7c8e0750"
+    },
+    {
+      "file": "offline.html",
+      "bytes": 756,
+      "sha256": "6e47c1af635be611a6bc31c597757fc3be81377f95de5d834b576dec74dd697a"
+    },
+    {
+      "file": "proof.html",
+      "bytes": 14549,
+      "sha256": "08f682447e7facba275be57f6ebb31907f234e68a2fa4f9e718b5eb5d3fed67f"
+    },
+    {
+      "file": "developers.html",
+      "bytes": 10621,
+      "sha256": "8e8a0675dce04d7dda74c49d4292c91205dcaf9806d0763956cb39c719067e72"
+    },
+    {
+      "file": "icon-192.png",
+      "bytes": 17048,
+      "sha256": "80f98ee0909e18e82ef0486df7766719716199527e1566a868c2b2b8f5db5ec9"
+    },
+    {
+      "file": "icon-512.png",
+      "bytes": 83061,
+      "sha256": "9f73857db2b5bf2a0a4e83703737f9ec95c3ef5a390c1f1914f7ecdcaf9dc50b"
+    },
+    {
+      "file": "icon-maskable-512.png",
+      "bytes": 54811,
+      "sha256": "aa00ea70a579013dcd5322ecfd76bb94a38813c1e0d09ff08242235edb06e720"
+    },
+    {
+      "file": "apple-touch-icon.png",
+      "bytes": 15272,
+      "sha256": "3a3f9469f20a6b3c46848923ef0f546367f1c456e8e68ec6d26a4aef082c9c04"
+    },
+    {
+      "file": "contract-scalp.mjs",
+      "bytes": 3429,
+      "sha256": "6f335bc4481f236e8e82a979b8ff95503a370d990195f6da3f920726795d13b8"
+    },
+    {
+      "file": "monitor.html",
+      "bytes": 191791,
+      "sha256": "8ecacef59233ea44ed06203b9a7bb5a8e11fe74756e0ef7673ea3dc80b6ceeb0"
+    },
+    {
+      "file": "navauric-api.mjs",
+      "bytes": 9953,
+      "sha256": "e5f3ed43e8b572899f8096fab0a3209eaf099ad3b6bd2b1878d8600bc7dc5e6a"
+    },
+    {
+      "file": "vendor/lightweight-charts.mjs",
+      "bytes": 182216,
+      "sha256": "680b84e43263c5f6a2f48757f20d9410070d13f74033de0feb32cacd3b37bd36"
+    },
+    {
+      "file": "vendor/lightweight-charts.LICENSE",
+      "bytes": 11347,
+      "sha256": "70c9d5382506dd184465425c08a99ad9bd6d9ac1313c252968ba0b585e5ef823"
+    },
+    {
+      "file": "sw.js",
+      "bytes": 1511,
+      "sha256": "d78f389371d8a692286e0efb00255a25282a63a52d6b381b0bd4f34f58b85cd0"
+    }
+  ]
+}
