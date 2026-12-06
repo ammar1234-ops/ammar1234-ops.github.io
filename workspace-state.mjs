@@ -11,9 +11,15 @@ export function contextHref(path,search='',saved={}){
  if(!target.searchParams.has('session')&&context.session&&(!explicit||explicit===context.product))target.searchParams.set('session',context.session);
  return target.pathname+(target.searchParams.size?'?'+target.searchParams:'')+target.hash;
 }
-export function workspaceLinks({basic=false,search='',saved={}}={}){
- const rows=basic?[['home','Home','/'],['markets','Markets','markets.html?view=basic'],['wallet','Wallet','wallet.html'],['profile','Profile','profile.html']]:[['live','Live','live.html'],['markets','Markets','markets.html'],['research','Research','research.html'],['dashboard','Dashboard','trade.html']];
- return rows.map(([id,label,href])=>({id,label,href:contextHref(href,search,saved)}));
+// One app, four tabs (Ammar, 6 Dec 2026, APR-000455: "We need a simpler design and more useful on mobile"). There is
+// no Basic/Quant mode any more; the Quant pages (Live, Research, the full Dashboard tools) open from Pro on Trade.
+// `basic` is still accepted so older callers keep working, and it no longer changes the tabs.
+export const TABS=[['home','Home','/'],['markets','Markets','markets.html'],['trade','Trade','trade.html'],['wallet','Wallet','wallet.html']];
+// Which tab a page belongs to. Pro pages sit under Trade; Profile sits under Wallet.
+const TAB_OF={home:'home',live:'trade',research:'trade',dashboard:'trade',trade:'trade',markets:'markets',wallet:'wallet',profile:'wallet'};
+export function tabFor(page){return TAB_OF[page]||null;}
+export function workspaceLinks({search='',saved={}}={}){
+ return TABS.map(([id,label,href])=>({id,label,href:contextHref(href,search,saved)}));
 }
 export function tradePageForWidth(width){return width<1120?'trade-mobile.html':'terminal.html';}
 export function mergeSession(current,row,{surface,rename=false,attach=false}={}){

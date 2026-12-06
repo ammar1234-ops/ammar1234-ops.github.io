@@ -47,8 +47,8 @@ export function suggestions(product){
  return [['What changed in '+base+'?','What is '+p+' doing right now?'],['Buyers or sellers?','Are buyers or sellers in control?'],['Key levels','What are the key levels?'],['Liquidity','How deep is the order book?'],['News context','What news and events are in context?']];
 }
 
-export function readThread(storage=globalThis.localStorage){try{const v=JSON.parse(storage.getItem(STORE)||'[]');return Array.isArray(v)?v.slice(-MAX_TURNS):[];}catch{return [];}}
-export function writeThread(turns,storage=globalThis.localStorage){try{storage.setItem(STORE,JSON.stringify(turns.slice(-MAX_TURNS)));}catch{}}
+export function readThread(storage=(()=>{try{return globalThis.localStorage;}catch{return null;}})()){try{const v=JSON.parse(storage.getItem(STORE)||'[]');return Array.isArray(v)?v.slice(-MAX_TURNS):[];}catch{return [];}}
+export function writeThread(turns,storage=(()=>{try{return globalThis.localStorage;}catch{return null;}})()){try{storage.setItem(STORE,JSON.stringify(turns.slice(-MAX_TURNS)));}catch{}}
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 

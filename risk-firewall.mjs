@@ -46,5 +46,5 @@ export function evaluateOrder(order, context, policy = PAPER_POLICY) {
 }
 
 const KILL = 'navauric.risk.kill';
-export function readKillSwitch(storage = globalThis.localStorage) { try { return storage.getItem(KILL) === 'on'; } catch { return false; } }
-export function setKillSwitch(on, storage = globalThis.localStorage) { try { if (on) storage.setItem(KILL, 'on'); else storage.removeItem(KILL); } catch {} return readKillSwitch(storage); }
+export function readKillSwitch(storage=(()=>{try{return globalThis.localStorage;}catch{return null;}})()) { try { return storage.getItem(KILL) === 'on'; } catch { return false; } }
+export function setKillSwitch(on, storage=(()=>{try{return globalThis.localStorage;}catch{return null;}})()) { try { if (on) storage.setItem(KILL, 'on'); else storage.removeItem(KILL); } catch {} return readKillSwitch(storage); }

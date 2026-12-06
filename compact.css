@@ -62,3 +62,21 @@
 .lm-actions a,.lm-actions button{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;border:1px solid #2b3d5c;background:#0d1420;color:#cfe1ff;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .lm-actions .primary{background:#68a7ff;border-color:#68a7ff;color:#04101f}
 @media(min-width:851px){.live-market{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:4px 24px;align-items:start}.lm-head,.lm-price,.lm-meta{grid-column:1}.lm-reading{grid-column:2;grid-row:1/4;border-top:0;border-left:1px solid #1b2433;padding:0 0 0 20px}.lm-actions{grid-column:1/3}}
+/* One app, four tabs (APR-000455, 6 Dec 2026). Header: logo + Ask Quant. Trade bar: Pro, Balance (Real/Paper), status. */
+html body[data-app=one] .app-header .assistant-open{width:auto!important;min-width:0!important;border-radius:999px!important;padding:0 14px!important;gap:6px;display:inline-flex;align-items:center}
+html body[data-app=one] .app-header .assistant-open span{display:inline!important;font-size:13px;font-weight:600}
+.page-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #1a1d23;background:#07080a;font:13px Inter,system-ui,sans-serif}
+.page-bar .header-connection{display:inline-flex!important;margin-left:auto;font-size:11px;color:#8d9bb0}
+.page-bar .paper-toggle{min-height:40px;border-radius:999px;padding:0 12px}
+.pro-toggle{min-height:40px;min-width:56px;border-radius:999px;border:1px solid #3c4d68;background:#101a29;color:#b6d7ff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;padding:0 14px}
+.pro-toggle[aria-checked=true]{background:#68a7ff;border-color:#68a7ff;color:#050506}
+.pro-links{display:flex;gap:6px;width:100%}.pro-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;background:#101a29;color:#cfe1ff;text-decoration:none;font-weight:600}
+body:not([data-pro=on]) .pro-links,body:not([data-pro=on]) .page-bar .desk-open{display:none!important}
+body[data-layout=mobile]:not([data-pro=on]) :is(.mobile-kalshi,.mobile-data:not([data-paper-only]),.mobile-chart-options){display:none!important}
+@media(max-width:850px){.page-bar{padding:6px 10px}.pro-links a{flex:1;justify-content:center}}
+.home-watchlist{margin:12px 0;padding:14px;border:1px solid #23262d;border-radius:14px;background:#0b0c0f}.home-watchlist .watch-prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.home-watchlist .watch-price{min-height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;border-radius:10px;background:#101318;color:#e6edf7;text-decoration:none}
+/* Pro off (the default, also before JS sets data-pro, so tools never flash) on a phone: the live telemetry line goes, and the timeframes drop to 1m 15m 1h 1D 1W 1M (5m 30m 4h 6h YTD Fit
+   come back with Pro). Order is terminal-runtime's: 1m 5m 15m 30m 1h 4h 6h 1D 1W 1M YTD Fit. */
+body[data-layout=mobile]:not([data-pro=on]) .mobile-trade .hub-probability{display:none!important}
+body[data-layout=mobile]:not([data-pro=on]) #timeframes>button:is(:nth-child(2),:nth-child(4),:nth-child(6),:nth-child(7),:nth-child(11),:nth-child(12)){display:none!important}
+body[data-layout=mobile]:not([data-pro=on]) #timeframes{grid-template-columns:repeat(6,1fr)!important}

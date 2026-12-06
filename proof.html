@@ -48,6 +48,8 @@ h3{margin:40px 0 12px;font-size:20px}
  var INT=(q.get('intelligence')||document.querySelector('meta[name=navauric-intelligence-default]').content).replace(/\/$/,'');
  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
  var fmt=function(n){return Number(n).toLocaleString('en-US');};
+ // Times are UTC, as everywhere in NAVAURIC (user test, 5 Dec 2026); the visitor's own clock is in the tooltip.
+ var stamp=function(v,withDate){var d=v==null||v===''?null:new Date(v);if(!d||isNaN(d))return 'unknown time';var s=d.toISOString();return '<time datetime="'+s+'" title="Your local time: '+esc(d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'long'}))+'">'+(withDate?s.slice(0,10)+' ':'')+s.slice(11,19)+' UTC</time>';};
  var ago=function(iso){var s=Math.round((Date.now()-Date.parse(iso))/1000);return isFinite(s)?(s<60?s+'s ago':Math.round(s/60)+' min ago'):'unknown time';};
  function req(url,opt){var t=performance.now();return fetch(url,Object.assign({cache:'no-store'},opt||{})).then(function(r){return r.text().then(function(x){var j=null;try{j=JSON.parse(x);}catch(e){}return {status:r.status,json:j,ms:Math.round(performance.now()-t)};});});}
  var CHECKS=[
@@ -84,8 +86,8 @@ h3{margin:40px 0 12px;font-size:20px}
     var o=p[0],r=p[1],v=el.querySelector('.verdict');
     if(o.notyet){v.className='verdict notyet';v.textContent='NOT YET LIVE';}else if(o.pass){passed++;v.className='verdict pass';v.textContent='PASS';}else{failed++;v.className='verdict fail';v.textContent='FAIL';}
     el.querySelector('.value').innerHTML=o.value;el.querySelector('.detail').innerHTML=o.detail||'';
-    el.querySelector('.meta').innerHTML='<span>Checked '+new Date().toLocaleTimeString()+'</span>'+(r.ms!=null?'<span>'+r.ms+' ms</span>':'')+'<span>HTTP '+r.status+'</span>'+(o.observed?'<span>Source time '+esc(new Date(o.observed).toISOString().slice(11,19))+' UTC</span>':'');
-    if(++done===CHECKS.length){document.getElementById('sumPass').innerHTML='<b>'+passed+' passed</b> · '+failed+' failed'+(CHECKS.length-passed-failed?' · '+(CHECKS.length-passed-failed)+' not yet live':'');document.getElementById('sumTime').textContent='Checked at '+start.toLocaleString();}
+    el.querySelector('.meta').innerHTML='<span>Checked '+stamp(new Date())+'</span>'+(r.ms!=null?'<span>'+r.ms+' ms</span>':'')+'<span>HTTP '+r.status+'</span>'+(o.observed?'<span>Source time '+stamp(o.observed)+'</span>':'');
+    if(++done===CHECKS.length){document.getElementById('sumPass').innerHTML='<b>'+passed+' passed</b> · '+failed+' failed'+(CHECKS.length-passed-failed?' · '+(CHECKS.length-passed-failed)+' not yet live':'');document.getElementById('sumTime').innerHTML='Checked at '+stamp(start,true);}
    });
   });
  }
@@ -93,9 +95,9 @@ h3{margin:40px 0 12px;font-size:20px}
   fetch('release-receipt.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(j){
    var el=document.getElementById('release');
    if(!j){el.innerHTML='<article class="card"><h2><span>Release receipt</span><span class="verdict notyet">LOCAL</span></h2><div class="detail">This copy was not built by the release script, so it has no receipt.</div></article>';return;}
-   var t=j.tests,ok=t&&t.fail===0&&t.pass>0&&t.commit===j.commit&&!t.dirty;
-   el.innerHTML=(t?'<article class="card"><h2><span>Automated tests</span><span class="verdict '+(ok?'pass':(t.fail===0?'notyet':'fail'))+'">'+(ok?'PASS':(t.fail===0?'OTHER COMMIT':'FAIL'))+'</span></h2><div class="value">'+fmt(t.pass)+' passed · '+fmt(t.fail)+' failed</div><div class="detail">'+fmt(t.skipped||0)+' skipped · run '+esc(t.finished_at)+' on commit <code>'+esc((t.commit||'').slice(0,10))+'</code>'+(t.dirty?' plus uncommitted changes':'')+(t.commit!==j.commit?' · this build is commit <code>'+esc((j.commit||'').slice(0,10))+'</code>':'')+'</div></article>':'<article class="card"><h2><span>Automated tests</span><span class="verdict notyet">NO RECEIPT</span></h2><div class="detail">This build was made without a test receipt.</div></article>')+
-    '<article class="card"><h2><span>Build</span><span class="verdict pass">SIGNED BY HASH</span></h2><div class="value"><code>'+esc((j.commit||'').slice(0,10))+'</code></div><div class="detail">Built '+esc(j.built_at)+' · '+fmt(j.files.length)+' files, each with a SHA-256 below.</div><details><summary>File hashes</summary><pre>'+j.files.map(function(f){return esc(f.sha256.slice(0,16))+'  '+esc(f.file);}).join('\n')+'</pre></details></article>';
+   var t=j.tests,ok=t&&t.fail===0&&t.pass>0&&t.commit===j.commit&&!t.dirty,gone=j.retired||[];
+   el.innerHTML=(t?'<article class="card"><h2><span>Automated tests</span><span class="verdict '+(ok?'pass':(t.fail===0?'notyet':'fail'))+'">'+(ok?'PASS':(t.fail===0?'OTHER COMMIT':'FAIL'))+'</span></h2><div class="value">'+fmt(t.pass)+' passed · '+fmt(t.fail)+' failed</div><div class="detail">'+fmt(t.skipped||0)+' skipped · run '+stamp(t.finished_at,true)+' on commit <code>'+esc((t.commit||'').slice(0,10))+'</code>'+(t.dirty?' plus uncommitted changes':'')+(t.commit!==j.commit?' · this build is commit <code>'+esc((j.commit||'').slice(0,10))+'</code>':'')+'</div></article>':'<article class="card"><h2><span>Automated tests</span><span class="verdict notyet">NO RECEIPT</span></h2><div class="detail">This build was made without a test receipt.</div></article>')+
+    '<article class="card"><h2><span>Build</span><span class="verdict pass">SIGNED BY HASH</span></h2><div class="value"><code>'+esc((j.commit||'').slice(0,10))+'</code></div><div class="detail">Built '+stamp(j.built_at,true)+' · '+fmt(j.files.length)+' files, each with a SHA-256 below.'+(gone.length?' '+fmt(gone.length)+' retired '+(gone.length===1?'page ships too but redirects':'pages ship too but redirect')+' elsewhere.':'')+'</div><details><summary>File hashes</summary><pre>'+j.files.map(function(f){return esc(f.sha256.slice(0,16))+'  '+esc(f.file);}).concat(gone.map(function(f){return esc(f.sha256.slice(0,16))+'  '+esc(f.file)+'  (retired: redirects to '+esc(f.redirect&&f.redirect.location||'?')+')';})).join('\n')+'</pre></details></article>';
   });
  }
  document.getElementById('recheck').onclick=run;run();release();

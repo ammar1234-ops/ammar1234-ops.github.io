@@ -1,3 +1,4 @@
+import {storedDockState} from './ux-rules.mjs';
 // Personal AI QUANT docked into every page: a side rail on desktop, a bottom bar on phones.
 // The command bar operates the site through allowlisted actions; market questions go to the evidence pipeline.
 import {parseCommand,describe,PAGES} from './quant-commands.mjs';
@@ -8,9 +9,9 @@ import {mountQuantChat} from './quant-chat.mjs';
 const STORE='navauric.quant.dock.v1';
 const wide=()=>matchMedia('(min-width:1120px)').matches;
 const key=()=>STORE+(wide()?'.wide':'.narrow');
-function chosen(){try{const v=localStorage.getItem(key());if(v==='open'||v==='collapsed')return v;}catch{}return null;}
+function chosen(){try{const v=storedDockState(localStorage.getItem(key()),wide());if(v==='open'||v==='collapsed')return v;}catch{}return null;}
 function readState(){return chosen()||(wide()?'open':'collapsed');}
-function saveState(v){try{localStorage.setItem(key(),v);}catch{}}
+function saveState(v){try{const keep=storedDockState(v,wide());if(keep)localStorage.setItem(key(),keep);else localStorage.removeItem(key());}catch{}}
 export function mountQuantDock(assistant,{toggle,basic=false}={}){
  if(!assistant||assistant.__dock)return assistant?.__dock;
  if(!document.querySelector('link[data-quant-dock]')){const css=document.createElement('link');css.rel='stylesheet';css.href='quant-dock.css';css.dataset.quantDock='';document.head.appendChild(css);}
@@ -35,7 +36,7 @@ export function mountQuantDock(assistant,{toggle,basic=false}={}){
  function run(action){
   switch(action.type){
    case 'help':case 'refuse':say(describe(action),action.type==='refuse'?'warn':'info');if(action.then)run(action.then);return;
-   case 'navigate':say(describe(action));go(action.page==='home'&&!basic?'live.html':PAGES[action.page]||'/');return;
+   case 'navigate':say(describe(action));go(PAGES[action.page]||'/');/* one app: Home is always / (APR-000455) */return;
    case 'club':{const button=document.querySelector('.club-entry [data-club="'+action.view+'"]');say(describe(action));if(button){if(!wide())setState('collapsed');button.click();}else go('profile.html',{club:action.view});return;}
    case 'market':say(describe(action));if(dashboard())dispatchEvent(new CustomEvent('navauric-command',{detail:action}));else go('trade.html',{product:action.product});return;
    case 'timeframe':case 'chart':say(describe(action));if(dashboard())dispatchEvent(new CustomEvent('navauric-command',{detail:action}));else go('trade.html',action.type==='timeframe'?{tf:action.frame}:{});return;

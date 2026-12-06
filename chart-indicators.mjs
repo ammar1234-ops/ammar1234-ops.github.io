@@ -34,8 +34,8 @@ export const indicatorById=id=>byId.get(id)||null;
 export function cleanSelection(ids){const seen=new Set();for(const id of Array.isArray(ids)?ids:[])if(typeof id==='string'&&byId.has(id))seen.add(id);return INDICATORS.filter(i=>seen.has(i.id)).map(i=>i.id);}
 export function computeIndicator(id,bars){const def=byId.get(id);if(!def)return null;return def.compute(good(bars));}
 export const INDICATOR_STORE='navauric.chart.indicators.v1';
-export function readSavedIndicators(storage=globalThis.localStorage){try{const raw=JSON.parse(storage?.getItem(INDICATOR_STORE)||'null');if(Array.isArray(raw))return cleanSelection(raw);}catch{}return [...DEFAULT_INDICATORS];}
-export function writeSavedIndicators(ids,storage=globalThis.localStorage){try{storage?.setItem(INDICATOR_STORE,JSON.stringify(cleanSelection(ids)));}catch{}}
+export function readSavedIndicators(storage=(()=>{try{return globalThis.localStorage;}catch{return null;}})()){try{const raw=JSON.parse(storage?.getItem(INDICATOR_STORE)||'null');if(Array.isArray(raw))return cleanSelection(raw);}catch{}return [...DEFAULT_INDICATORS];}
+export function writeSavedIndicators(ids,storage=(()=>{try{return globalThis.localStorage;}catch{return null;}})()){try{storage?.setItem(INDICATOR_STORE,JSON.stringify(cleanSelection(ids)));}catch{}}
 // Apply an assistant indicator action {op:'add'|'remove'|'set'|'reset', ids} to a selection.
 export function applyIndicatorOp(current,{op,ids=[]}={}){const now=cleanSelection(current),want=cleanSelection(ids);
  if(op==='reset')return [...DEFAULT_INDICATORS];if(op==='set')return want;if(op==='remove')return now.filter(id=>!want.includes(id));if(op==='add')return cleanSelection([...now,...want]);return now;}
