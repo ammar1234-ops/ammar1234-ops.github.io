@@ -1,29 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NAVAURIC · Developers</title><meta name="description" content="NAVAURIC on every surface: the app for phone and desktop, the public API and the MCP server for AI assistants."><link rel="icon" href="navauric-mark.png"><meta name="navauric-api-default" content="https://navauric-api-production.up.railway.app"><meta name="navauric-intelligence-default" content="https://navauric-intelligence-production.up.railway.app"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="pwa.js" defer></script>
-<style>
-:root{--bg:#000;--panel:#0b0d12;--line:#1c212b;--text:#f4f6fa;--muted:#8d96a8;--blue:#68A7FF}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--blue)}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:12px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:rgba(0,0,0,.85);backdrop-filter:blur(12px)}
-.top .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.08em}.top img{width:26px;height:auto}
-.top nav{display:flex;gap:16px;margin-left:auto;font-size:14px}.top nav a{color:var(--muted);text-decoration:none}.top nav a[aria-current]{color:var(--text)}
-main{max-width:1040px;margin:0 auto;padding:32px 16px 64px}
-.eyebrow{color:var(--blue);font-size:12px;letter-spacing:.14em;font-weight:600;margin:0 0 8px}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
-h2{font-size:22px;margin:48px 0 8px;scroll-margin-top:72px}
-.lede{color:var(--muted);max-width:720px;margin:0 0 24px;font-size:17px}
-.surfaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.surface{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
-.surface:hover{border-color:var(--blue);transform:translateY(-2px)}.surface b{display:block;font-size:16px;margin-bottom:4px}.surface span{color:var(--muted);font-size:13px}
-@media (prefers-reduced-motion:reduce){.surface{transition:none}.surface:hover{transform:none}}
-p.muted,.muted{color:var(--muted)}
-pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0}
-code{font:13px ui-monospace,SFMono-Regular,Consolas,monospace}
-.copy{position:relative}.copy button{position:absolute;top:8px;right:8px;background:#000;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font:12px inherit;cursor:pointer}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
-td code{color:var(--text);overflow-wrap:anywhere}.m{color:var(--blue);font-weight:600;font-size:12px}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-ul{padding-left:20px}li{margin:4px 0}
-@media (max-width:360px){.top{gap:10px}.top .brand span,.top .brand{font-size:0;gap:0}.top nav{gap:12px;font-size:13px}}</style><link rel="stylesheet" href="apple.css" data-apple><link rel="stylesheet" href="navi-look.css" data-navi-look></head>
+<style>:root{--bg:#000;--panel:#0b0d12;--line:#1c212b;--text:#f4f6fa;--muted:#8d96a8;--blue:#68A7FF}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--blue)}.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:12px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:#000000d9;backdrop-filter:blur(12px)}.top .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.08em}.top img{width:26px;height:auto}.top nav{display:flex;gap:16px;margin-left:auto;font-size:14px}.top nav a{color:var(--muted);text-decoration:none}.top nav a[aria-current]{color:var(--text)}main{max-width:1040px;margin:0 auto;padding:32px 16px 64px}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:.14em;font-weight:600;margin:0 0 8px}h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}h2{font-size:22px;margin:48px 0 8px;scroll-margin-top:72px}.lede{color:var(--muted);max-width:720px;margin:0 0 24px;font-size:17px}.surfaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.surface{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}.surface:hover{border-color:var(--blue);transform:translateY(-2px)}.surface b{display:block;font-size:16px;margin-bottom:4px}.surface span{color:var(--muted);font-size:13px}@media(prefers-reduced-motion:reduce){.surface{transition:none}.surface:hover{transform:none}}p.muted,.muted{color:var(--muted)}pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0}code{font:13px ui-monospace,SFMono-Regular,Consolas,monospace}.copy{position:relative}.copy button{position:absolute;top:8px;right:8px;background:#000;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font:12px inherit;cursor:pointer}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}td code{color:var(--text);overflow-wrap:anywhere}.m{color:var(--blue);font-weight:600;font-size:12px}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}ul{padding-left:20px}li{margin:4px 0}@media(max-width:360px){.top{gap:10px}.top .brand span,.top .brand{font-size:0;gap:0}.top nav{gap:12px;font-size:13px}}</style><link rel="stylesheet" href="s-33b68977b1.css" data-apple><link rel="stylesheet" href="s-08e14b7ae1.css" data-navi-look></head>
 <body>
 <header class="top"><a class="brand" href="/"><img src="navauric-mark.png" alt="">NAVAURIC</a><nav aria-label="Main"><a href="/">App</a><a href="proof.html">Proof</a><a href="developers.html" aria-current="page">Developers</a></nav></header>
 <main>
@@ -70,20 +46,9 @@ ul{padding-left:20px}li{margin:4px 0}
 <div class="copy"><pre id="mcpJson"></pre></div>
 <p class="muted">Check that it is live on the <a href="proof.html">proof page</a>.</p>
 </main>
-<script>
-(function(){
- var q=new URLSearchParams(location.search);
- var API=(q.get('api')||document.querySelector('meta[name=navauric-api-default]').content).replace(/\/$/,'');
- var INT=(q.get('intelligence')||document.querySelector('meta[name=navauric-intelligence-default]').content).replace(/\/$/,'');
- var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
- document.getElementById('schemaLink').href=API+'/api/schema';
- document.getElementById('apiExample').textContent="curl -s "+API+"/api/markets/ETH-USD\n\ncurl -s -X POST "+INT+"/api/intelligence/v1/query \\\n  -H 'content-type: application/json' \\\n  -d '{\"product\":\"ETH-USD\",\"question\":\"Are buyers or sellers in control?\"}'";
- document.getElementById('mcpClaude').textContent='claude mcp add --transport http navauric '+INT+'/mcp';
- document.getElementById('mcpJson').textContent=JSON.stringify({mcpServers:{navauric:{type:'http',url:INT+'/mcp'}}},null,2);
- document.querySelectorAll('.copy').forEach(function(box){var b=document.createElement('button');b.type='button';b.textContent='Copy';b.onclick=function(){navigator.clipboard.writeText(box.querySelector('pre').textContent).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);});};box.appendChild(b);});
- fetch(API+'/api/schema',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-  document.getElementById('apiRoutes').innerHTML=(j.routes||[]).map(function(r){return '<tr><td class="m">'+esc(r.method)+'</td><td><code>'+esc(r.path)+'</code>'+(r.path==='/api/live/order'?' <span class="muted">always 403</span>':'')+'</td></tr>';}).join('');
- }).catch(function(){document.getElementById('apiRoutes').innerHTML='<tr><td colspan="2" class="muted">The route list did not load from this browser. Open /api/schema directly.</td></tr>';});
-})();
-</script>
+<script>(function(){var a=new URLSearchParams(location.search),n=document.querySelector("meta[name=navauric-api-default]").content.replace(/\/$/,""),c=document.querySelector("meta[name=navauric-intelligence-default]").content.replace(/\/$/,""),o=function(e){return String(e).replace(/[&<>"']/g,function(t){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[t]})};document.getElementById("schemaLink").href=n+"/api/schema",document.getElementById("apiExample").textContent="curl -s "+n+`/api/markets/ETH-USD
+
+curl -s -X POST `+c+`/api/intelligence/v1/query \\
+  -H 'content-type: application/json' \\
+  -d '{"product":"ETH-USD","question":"Are buyers or sellers in control?"}'`,document.getElementById("mcpClaude").textContent="claude mcp add --transport http navauric "+c+"/mcp",document.getElementById("mcpJson").textContent=JSON.stringify({mcpServers:{navauric:{type:"http",url:c+"/mcp"}}},null,2),document.querySelectorAll(".copy").forEach(function(e){var t=document.createElement("button");t.type="button",t.textContent="Copy",t.onclick=function(){navigator.clipboard.writeText(e.querySelector("pre").textContent).then(function(){t.textContent="Copied",setTimeout(function(){t.textContent="Copy"},1500)})},e.appendChild(t)}),fetch(n+"/api/schema",{cache:"no-store"}).then(function(e){return e.json()}).then(function(e){document.getElementById("apiRoutes").innerHTML=(e.routes||[]).map(function(t){return'<tr><td class="m">'+o(t.method)+"</td><td><code>"+o(t.path)+"</code>"+(t.path==="/api/live/order"?' <span class="muted">always 403</span>':"")+"</td></tr>"}).join("")}).catch(function(){document.getElementById("apiRoutes").innerHTML='<tr><td colspan="2" class="muted">The route list did not load from this browser. Open /api/schema directly.</td></tr>'})})();</script>
 </body></html>

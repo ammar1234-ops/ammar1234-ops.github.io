@@ -1,9 +1,0 @@
-const valid=bars=>bars.filter(b=>['o','h','l','c','v','t'].every(k=>Number.isFinite(b[k]))&&b.l>0&&b.h>=Math.max(b.o,b.c)&&b.l<=Math.min(b.o,b.c)&&b.v>=0).sort((a,b)=>a.t-b.t);
-function ema(values,period){const out=Array(values.length).fill(null);if(values.length<period)return out;let previous=values.slice(0,period).reduce((s,v)=>s+v,0)/period;out[period-1]=previous;for(let i=period;i<values.length;i++){previous=values[i]*2/(period+1)+previous*(1-2/(period+1));out[i]=previous;}return out;}
-export function indicatorReadings(input){const bars=valid(input),closes=bars.map(b=>b.c),n=bars.length;let rsi=null,atr=null,bollinger=null,macd=null;
- if(n>=15){let gain=0,loss=0;for(let i=1;i<=14;i++){const d=closes[i]-closes[i-1];gain+=Math.max(d,0);loss+=Math.max(-d,0);}gain/=14;loss/=14;for(let i=15;i<n;i++){const d=closes[i]-closes[i-1];gain=(gain*13+Math.max(d,0))/14;loss=(loss*13+Math.max(-d,0))/14;}rsi=gain===0&&loss===0?50:loss===0?100:100-100/(1+gain/loss);
-  const ranges=bars.slice(1).map((b,i)=>Math.max(b.h-b.l,Math.abs(b.h-bars[i].c),Math.abs(b.l-bars[i].c)));atr=ranges.slice(0,14).reduce((s,v)=>s+v,0)/14;for(const value of ranges.slice(14))atr=(atr*13+value)/14;
- }
- if(n>=20){const rows=closes.slice(-20),middle=rows.reduce((s,v)=>s+v,0)/20,sigma=Math.sqrt(rows.reduce((s,v)=>s+(v-middle)**2,0)/20);bollinger={middle,upper:middle+2*sigma,lower:middle-2*sigma};}
- if(n>=34){const fast=ema(closes,12),slow=ema(closes,26),line=closes.map((_,i)=>slow[i]===null?null:fast[i]-slow[i]),warm=line.filter(v=>v!==null),signal=ema(warm,9).at(-1);macd={line:line.at(-1),signal,histogram:line.at(-1)-signal};}
- return {bars:n,rsi14:rsi,atr14:atr,atr_percent:atr!==null?atr/closes.at(-1)*100:null,bollinger20:bollinger,macd12_26_9:macd,as_of:bars.at(-1)?.t||null,meaning:'Computed from loaded source bars, including the forming bar when present. These are indicators, not forecast probabilities.'};}

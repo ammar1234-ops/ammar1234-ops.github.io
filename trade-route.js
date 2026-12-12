@@ -1,4 +1,1 @@
-(function(){
- function route(){var width=Math.min(innerWidth,document.documentElement.clientWidth||innerWidth,window.visualViewport?visualViewport.width:innerWidth),target=width<1120?'trade-mobile.html':'terminal.html';if(!location.pathname.endsWith('/'+target))location.replace(target+location.search+location.hash);}
- route();addEventListener('resize',route);
-})();
+(function(){function t(){var e=Math.min(innerWidth,document.documentElement.clientWidth||innerWidth,window.visualViewport?visualViewport.width:innerWidth),i=e<1120?"trade-mobile.html":"terminal.html";location.pathname.endsWith("/"+i)||location.replace(i+location.search+location.hash)}t(),addEventListener("resize",t)})();
